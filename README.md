@@ -2,7 +2,9 @@
 
 A lightweight, browser-based inventory management system for T²J² TECHNOLOGIES. Built with plain HTML, CSS, and JavaScript — no build step or server required. All data is stored in the browser's `localStorage`.
 
-**Live site:** https://baumel25.github.io/stockflow-ims/
+**Live site:** https://stockflow-ims.surge.sh/
+
+**GitHub Pages mirror:** https://baumel25.github.io/stockflow-ims/
 
 ## Features
 
