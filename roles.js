@@ -264,6 +264,7 @@ document.getElementById('loginForm').addEventListener('submit', event => {
   else if (currentRole === 'supplier') showSection('suppliers');
   else showSection('overview');
   renderNotifications();
+  if (typeof updateAssistantVisibility === 'function') updateAssistantVisibility();
 });
 
 document.getElementById('logoutButton').addEventListener('click', () => {
@@ -277,6 +278,7 @@ document.getElementById('logoutButton').addEventListener('click', () => {
   });
   currentUser = null;
   currentRole = 'admin';
+  if (typeof updateAssistantVisibility === 'function') updateAssistantVisibility();
 });
 
 document.addEventListener('keydown', event => {

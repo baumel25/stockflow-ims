@@ -18,6 +18,7 @@ A lightweight, browser-based inventory management system for T²J² TECHNOLOGIES
 - Database view aggregating inventory, supplier, client, and purchase records
 - Settings: profile, shop name, currency, notification toggles, bright/dark theme, message the administrator
 - Low-stock and pending-request notifications
+- Built-in AI customer-care chat assistant for clients (product lookup, stock/price help, budget and category search, order history, delivery/returns FAQs and admin handoff)
 
 ## Run locally
 
@@ -29,3 +30,4 @@ Open `index.html` in any modern web browser.
 - `styles.css` — styling, responsive layout, and dark mode
 - `script.js` — inventory, clients, charts, and shared helpers
 - `roles.js` — roles, suppliers, shop, reports, database, settings, and notifications
+- `assistant.js` — built-in client-side customer-care chat assistant
