@@ -1,0 +1,5 @@
+# Local-only / unused files (not part of the published site)
+suppliers.js
+suppliers-fixed.js
+my database/
+database.xlsx

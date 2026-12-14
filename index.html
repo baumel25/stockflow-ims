@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StockFlow — Inventory Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <section class="login-screen" id="loginScreen">
+    <div class="login-card">
+      <div class="login-brand"><span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5Zm0 2.3 6.3 3.5-6.3 3.5-6.3-3.5L12 4.3Zm-7 5.5 6 3.3v6.2l-6-3.3v-6.2Zm8 9.5v-6.2l6-3.3v6.2l-6 3.3Z"/></svg></span><span>StockFlow</span></div>
+      <div class="login-heading"><p>WELCOME BACK</p><h1>Sign in to your account</h1></div>
+      <form id="loginForm">
+        <label>Full name<input id="loginName" required placeholder="Enter your name"></label>
+        <label>Email address<input id="loginEmail" type="email" required placeholder="name@example.com"></label>
+        <label>Password<input id="loginPassword" type="password" required placeholder="Enter your password"></label>
+        <fieldset class="role-picker"><legend>Login as</legend><label><input type="radio" name="role" value="admin" checked><span>Admin</span></label><label><input type="radio" name="role" value="client"><span>Client</span></label><label><input type="radio" name="role" value="supplier"><span>Supplier</span></label></fieldset>
+        <button class="primary-button login-button" type="submit">Sign in <span>→</span></button>
+      </form>
+    </div>
+  </section>
+
+  <div id="appShell" hidden>
+  <aside class="sidebar">
+    <a class="brand" href="#" aria-label="StockFlow home">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5Zm0 2.3 6.3 3.5-6.3 3.5-6.3-3.5L12 4.3Zm-7 5.5 6 3.3v6.2l-6-3.3v-6.2Zm8 9.5v-6.2l6-3.3v6.2l-6 3.3Z"/></svg></span>
+      <span>StockFlow</span>
+    </a>
+
+    <nav class="nav" aria-label="Main navigation">
+      <button class="nav-item active" data-section="overview"><svg viewBox="0 0 24 24"><path d="M4 13h6V4H4v9Zm0 7h6v-5H4v5Zm10 0h6v-9h-6v9Zm0-16v5h6V4h-6Z"/></svg><span>Overview</span></button>
+      <button class="nav-item" data-section="inventory"><svg viewBox="0 0 24 24"><path d="M20 8.5V20H4V8.5l8-4 8 4ZM6 9.7V18h12V9.7l-6-3-6 3Zm3 3h6v2H9v-2Z"/></svg><span>Inventory</span></button>
+      <button class="nav-item" data-section="shop" hidden><svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2ZM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0 0 20 4H5.21l-.94-2H1Zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2Z"/></svg><span>Client shop</span></button>
+      <button class="nav-item" data-section="clients"><svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3Zm-8 0c1.66 0 3-1.34 3-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3Zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5C15 14.17 10.33 13 8 13Zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5Z"/></svg><span>Clients</span></button>
+      <button class="nav-item" data-section="suppliers"><svg viewBox="0 0 24 24"><path d="M21 8H3V6l9-4 9 4v2ZM5 10h14v8H5v-8Zm2 2v4h10v-4H7Z"/></svg><span>Suppliers</span></button>
+      <button class="nav-item" data-section="reports"><svg viewBox="0 0 24 24"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Zm-9 14H7v-5h3v5Zm4 0h-3V8h3v9Zm4 0h-3v-7h3v7Z"/></svg><span>Reports</span></button>
+      <button class="nav-item" data-section="database"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 3.79 2 6v12c0 2.21 4.48 4 10 4s10-1.79 10-4V6c0-2.21-4.48-4-10-4Zm0 2c4.42 0 8 1.34 8 2s-3.58 2-8 2-8-1.34-8-2 3.58-2 8-2Zm0 16c-4.42 0-8-1.34-8-2v-2.23C5.67 16.55 8.67 17 12 17s6.33-.45 8-1.23V18c0 .66-3.58 2-8 2Zm0-5c-4.42 0-8-1.34-8-2V9.77C5.67 10.55 8.67 11 12 11s6.33-.45 8-1.23V13c0 .66-3.58 2-8 2Z"/></svg><span>Database</span></button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <button class="nav-item" data-section="settings"><svg viewBox="0 0 24 24"><path d="M19.43 12.98c.04-.32.07-.65.07-.98s-.03-.66-.08-.98l2.11-1.65a.5.5 0 0 0 .12-.64l-2-3.46a.5.5 0 0 0-.61-.22l-2.49 1a7.5 7.5 0 0 0-1.69-.98L14.5 2.42A.49.49 0 0 0 14 2h-4a.49.49 0 0 0-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1a.49.49 0 0 0-.61.22l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.08.66-.08.98s.03.66.08.98l-2.11 1.65a.5.5 0 0 0-.12.64l2 3.46c.12.22.37.31.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.04.24.25.42.49.42h4c.24 0 .45-.18.49-.42l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.24.09.49 0 .61-.22l2-3.46a.5.5 0 0 0-.12-.64l-2.11-1.65ZM12 15.5A3.5 3.5 0 1 1 12 8a3.5 3.5 0 0 1 0 7.5Z"/></svg><span>Settings</span></button>
+      <div class="profile">
+        <div class="avatar" id="profileAvatar">G</div>
+        <div><strong id="profileName">Gwladys</strong><small id="profileRole">Administrator</small></div>
+        <button class="icon-button" id="logoutButton" aria-label="Log out" title="Log out">↪</button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow" id="todayDate">MONDAY, DECEMBER 14</p>
+        <h1 id="pageTitle">Inventory overview</h1>
+      </div>
+      <div class="header-actions">
+        <div class="notification-wrap">
+          <button class="icon-button notification" id="notificationBtn" aria-label="Notifications" title="Notifications"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Zm-8 11h4a2 2 0 0 1-4 0Z"/></svg><span id="notificationDot" hidden></span></button>
+          <div class="notification-panel" id="notificationPanel" hidden><h3>Notifications</h3><div id="notificationList"></div></div>
+        </div>
+        <button class="primary-button" id="addItemBtn"><span>＋</span> Add item</button>
+      </div>
+    </header>
+
+    <section class="content">
+      <div id="inventoryView">
+      <div class="shop-overview" id="shopOverview">
+        <p>WELCOME TO</p>
+        <h2>T²J² TECHNOLOGIES</h2>
+        <span>Inventory Command Center</span>
+      </div>
+      <div class="stats-grid" id="overviewStats">
+        <article class="stat-card"><div class="stat-icon blue"><svg viewBox="0 0 24 24"><path d="M20 8.5V20H4V8.5l8-4 8 4ZM6 9.7V18h12V9.7l-6-3-6 3Zm3 3h6v2H9v-2Z"/></svg></div><div><p>Total items</p><h2 id="totalItems">0</h2><small><b class="positive">↑ 8.2%</b> this month</small></div></article>
+        <article class="stat-card"><div class="stat-icon orange"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm1 11H7v-2h4V6h2v7Z"/></svg></div><div><p>Low stock</p><h2 id="lowStock">0</h2><small>Needs attention</small></div></article>
+        <article class="stat-card"><div class="stat-icon purple"><svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-2-.9-2-2V8c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2v8c0 1.1-.9 2-2 2H7Zm2-8v6h6v-6H9Z"/></svg></div><div><p>Inventory value</p><h2 id="inventoryValue">$0</h2><small><b class="positive">↑ 12.5%</b> this month</small></div></article>
+        <article class="stat-card"><div class="stat-icon green"><svg viewBox="0 0 24 24"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17Z"/></div><div><p>In stock</p><h2 id="inStock">0</h2><small>Ready to sell</small></div></article>
+      </div>
+
+      <div class="overview-charts" id="overviewCharts">
+        <article class="chart-card"><div class="chart-header"><div><p>Stock distribution</p><h3>Inventory health</h3></div><span id="stockHealthPercent">0%</span></div><div class="stock-donut" id="stockDonut"><div><strong id="donutStock">0</strong><small>in stock</small></div></div></article>
+        <article class="chart-card"><div class="chart-header"><div><p>Stock levels</p><h3>Top inventory items</h3></div></div><div class="bar-chart" id="barChart"></div></article>
+      </div>
+
+      <section class="table-card" id="inventoryTableCard">
+        <div class="table-header">
+          <div><h2>All inventory</h2><p id="itemCount">0 items</p></div>
+          <div class="table-actions">
+            <label class="search"><svg viewBox="0 0 24 24"><path d="m21 20-5.6-5.6a7 7 0 1 0-1 1l5.6 5.6 1-1ZM5 10a5 5 0 1 1 10 0 5 5 0 0 1-10 0Z"/></svg><input id="searchInput" type="search" placeholder="Search inventory..."></label>
+            <button class="secondary-button" id="filterBtn"><svg viewBox="0 0 24 24"><path d="M3 5h18v2H3V5Zm4 6h10v2H7v-2Zm3 6h4v2h-4v-2Z"/></svg> Filter</button>
+            <button class="secondary-button export" id="exportBtn"><svg viewBox="0 0 24 24"><path d="M11 3h2v10l3.5-3.5 1.4 1.4-5.9 5.9-5.9-5.9 1.4-1.4L11 13V3Zm-6 16h14v2H5v-2Z"/></svg> Export</button>
+          </div>
+        </div>
+
+        <div class="filter-panel" id="filterPanel">
+          <label>Category<select id="categoryFilter"><option value="All">All categories</option></select></label>
+          <label>Status<select id="statusFilter"><option value="All">All statuses</option><option value="In stock">In stock</option><option value="Low stock">Low stock</option><option value="Out of stock">Out of stock</option></select></label>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th><input type="checkbox" id="selectAll" aria-label="Select all"></th><th>Item</th><th>SKU</th><th>Category</th><th>Stock</th><th>Price</th><th>Status</th><th></th></tr></thead>
+            <tbody id="inventoryBody"></tbody>
+          </table>
+          <div class="empty-state" id="emptyState"><div>⌕</div><h3>No items found</h3><p>Try changing your search or filters.</p></div>
+        </div>
+        <div class="table-footer"><p id="showingCount">Showing 0 items</p><div class="pagination"><button disabled>‹</button><button class="current">1</button><button disabled>›</button></div></div>
+      </section>
+      </div>
+
+      <section id="reportsView" class="reports-view" hidden>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-icon blue"><svg viewBox="0 0 24 24"><path d="M20 8.5V20H4V8.5l8-4 8 4ZM6 9.7V18h12V9.7l-6-3-6 3Zm3 3h6v2H9v-2Z"/></svg></div><div><p>Stock on hand</p><h2 id="reportUnits">0</h2><small>Total units across all items</small></div></article>
+          <article class="stat-card"><div class="stat-icon purple"><svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-2-.9-2-2V8c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2v8c0 1.1-.9 2-2 2H7Zm2-8v6h6v-6H9Z"/></svg></div><div><p>Valuation</p><h2 id="reportValue">$0</h2><small>Stock value at current prices</small></div></article>
+          <article class="stat-card"><div class="stat-icon orange"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm1 11H7v-2h4V6h2v7Z"/></svg></div><div><p>Low stock</p><h2 id="reportLow">0</h2><small>Items at or below restock level</small></div></article>
+          <article class="stat-card"><div class="stat-icon green"><svg viewBox="0 0 24 24"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17Z"/></svg></div><div><p>Out of stock</p><h2 id="reportOut">0</h2><small>Unavailable for sale</small></div></article>
+        </div>
+
+        <div class="overview-charts">
+          <article class="chart-card"><div class="chart-header"><div><p>Valuation</p><h3>Value by category</h3></div></div><div class="report-list" id="reportCategoryList"></div></article>
+          <article class="chart-card"><div class="chart-header"><div><p>Attention needed</p><h3>Low-stock report</h3></div></div><div class="report-list" id="reportAttentionList"></div></article>
+        </div>
+
+        <section class="table-card">
+          <div class="table-header">
+            <div><h2>Inventory valuation report</h2><p id="reportCount">0 items</p></div>
+            <div class="table-actions"><button class="secondary-button export" id="exportReportBtn">Export Excel CSV</button></div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Item</th><th>SKU</th><th>Category</th><th>Stock</th><th>Unit price</th><th>Stock value</th><th>Status</th></tr></thead>
+              <tbody id="reportBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <section id="clientsView" class="table-card" hidden>
+        <div class="table-header">
+          <div><h2>All clients</h2><p id="clientCount">0 clients</p></div>
+          <label class="search"><svg viewBox="0 0 24 24"><path d="m21 20-5.6-5.6a7 7 0 1 0-1 1l5.6 5.6 1-1ZM5 10a5 5 0 1 1 10 0 5 5 0 0 1-10 0Z"/></svg><input id="clientSearch" type="search" placeholder="Search clients..."></label>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Client</th><th>Company</th><th>Email</th><th>Phone</th><th></th></tr></thead>
+            <tbody id="clientBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="suppliersView" class="table-card" hidden>
+        <div class="table-header">
+          <div><h2>All suppliers</h2><p id="supplierCount">0 suppliers</p></div>
+          <div class="table-actions"><label class="search"><svg viewBox="0 0 24 24"><path d="m21 20-5.6-5.6a7 7 0 1 0-1 1l5.6 5.6 1-1ZM5 10a5 5 0 1 1 10 0 5 5 0 0 1-10 0Z"/></svg><input id="supplierSearch" type="search" placeholder="Search suppliers..."></label><button class="secondary-button" id="exportSuppliersBtn">Export Excel CSV</button></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Supplier</th><th>Supplier ID</th><th>Product delivered</th><th>Quantity</th><th>Contact</th><th>Unit price</th><th>Total price</th><th>Status</th><th></th></tr></thead>
+            <tbody id="supplierBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="clientShopView" class="table-card" hidden>
+        <div class="table-header"><div><h2>Available products</h2><p id="shopCount">0 products</p></div><label class="search"><svg viewBox="0 0 24 24"><path d="m21 20-5.6-5.6a7 7 0 1 0-1 1l5.6 5.6 1-1ZM5 10a5 5 0 1 1 10 0 5 5 0 0 1-10 0Z"/></svg><input id="shopSearch" type="search" placeholder="Search products..."></label></div>
+        <div class="product-grid" id="productGrid"></div>
+      </section>
+
+      <section id="databaseView" class="table-card" hidden>
+        <div class="table-header">
+          <div><h2>Database records</h2><p id="databaseCount">0 records</p></div>
+          <div class="table-actions">
+            <label class="search"><svg viewBox="0 0 24 24"><path d="m21 20-5.6-5.6a7 7 0 1 0-1 1l5.6 5.6 1-1ZM5 10a5 5 0 1 1 10 0 5 5 0 0 1-10 0Z"/></svg><input id="databaseSearch" type="search" placeholder="Search database..."></label>
+            <button class="secondary-button" id="exportDatabaseBtn">Export Excel CSV</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Record type</th><th>Name / Item</th><th>ID</th><th>Quantity</th><th>Details</th><th>Status</th><th>Date</th></tr></thead>
+            <tbody id="databaseBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="settingsView" class="table-card" hidden>
+        <div class="table-header"><div><h2>Settings</h2><p>Manage account and application preferences</p></div></div>
+        <form id="settingsForm" class="settings-form">
+          <div class="settings-section">
+            <h3>Profile</h3>
+            <div class="form-grid">
+              <label>Display name<input id="settingsName" required></label>
+              <label>Email address<input id="settingsEmail" type="email" required></label>
+            </div>
+          </div>
+          <div class="settings-section">
+            <h3>Shop information</h3>
+            <div class="form-grid">
+              <label>Shop name<input id="settingsShopName" value="T²J² TECHNOLOGIES"></label>
+              <label>Currency<select id="settingsCurrency"><option value="USD">USD ($)</option><option value="EUR">EUR (€)</option><option value="GBP">GBP (£)</option></select></label>
+            </div>
+          </div>
+          <div class="settings-section">
+            <h3>Notifications</h3>
+            <label class="setting-toggle"><input id="lowStockNotifications" type="checkbox" checked><span></span><div><strong>Low-stock alerts</strong><small>Notify when items reach the restock level</small></div></label>
+            <label class="setting-toggle"><input id="supplierNotifications" type="checkbox" checked><span></span><div><strong>Supplier requests</strong><small>Notify about pending supply requests</small></div></label>
+          </div>
+          <div class="settings-section">
+            <h3>Appearance</h3>
+            <fieldset class="theme-picker"><legend>Display mode</legend><label><input type="radio" name="theme" value="bright" checked><span><b>☀</b><strong>Bright mode</strong></span></label><label><input type="radio" name="theme" value="dark"><span><b>☾</b><strong>Dark mode</strong></span></label></fieldset>
+          </div>
+          <div class="settings-section issue-section">
+            <div><h3>Need help?</h3><p>Report a problem or send a message to the administrator.</p></div>
+            <button type="button" class="primary-button" id="openIssueModal">Send message to admin</button>
+            <div id="issueInbox" class="issue-inbox" hidden></div>
+          </div>
+          <div class="modal-actions"><button type="submit" class="primary-button">Save settings</button></div>
+        </form>
+        <div class="settings-footer"><strong>T²J² TECHNOLOGIES</strong><span>651947627</span></div>
+      </section>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="modal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header"><div><p class="eyebrow">INVENTORY</p><h2 id="modalTitle">Add new item</h2></div><button class="icon-button" id="closeModal" aria-label="Close">×</button></div>
+      <form id="itemForm">
+        <input type="hidden" id="itemId">
+        <div class="form-grid">
+          <label class="full">Item name<input id="itemName" required placeholder="e.g. Wireless Keyboard"></label>
+          <label>SKU<input id="itemSku" required placeholder="e.g. KB-001"></label>
+          <label>Category<select id="itemCategory" required><option value="">Select category</option><option>Electronics</option><option>Office</option><option>Furniture</option><option>Accessories</option></select></label>
+          <label>Stock quantity<input id="itemStock" type="number" min="0" required placeholder="0"></label>
+          <label>Unit price<input id="itemPrice" type="number" min="0" step="0.01" required placeholder="0.00"></label>
+        </div>
+        <div class="modal-actions"><button type="button" class="secondary-button" id="cancelModal">Cancel</button><button type="submit" class="primary-button">Save item</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="clientModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="clientModalTitle">
+      <div class="modal-header"><div><p class="eyebrow">CLIENTS</p><h2 id="clientModalTitle">Add new client</h2></div><button class="icon-button" id="closeClientModal" aria-label="Close">×</button></div>
+      <form id="clientForm">
+        <input type="hidden" id="clientId">
+        <div class="form-grid">
+          <label class="full">Client name<input id="clientName" required placeholder="e.g. John Smith"></label>
+          <label>Company<input id="clientCompany" required placeholder="e.g. Acme Ltd"></label>
+          <label>Email<input id="clientEmail" type="email" required placeholder="john@example.com"></label>
+          <label class="full">Phone<input id="clientPhone" required placeholder="e.g. +1 555 123 4567"></label>
+        </div>
+        <div class="modal-actions"><button type="button" class="secondary-button" id="cancelClientModal">Cancel</button><button type="submit" class="primary-button">Save client</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="supplierModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="supplierModalTitle">
+      <div class="modal-header"><div><p class="eyebrow">SUPPLIERS</p><h2 id="supplierModalTitle">Add new supplier</h2></div><button class="icon-button" id="closeSupplierModal" aria-label="Close">×</button></div>
+      <form id="supplierForm">
+        <input type="hidden" id="supplierEditId">
+        <div class="form-grid">
+          <label class="full">Supplier name<input id="supplierName" required placeholder="e.g. Global Parts Ltd"></label>
+          <label>Supplier ID<input id="supplierId" required placeholder="e.g. SUP-001"></label>
+          <label>Product delivered<input id="supplierProduct" required placeholder="e.g. Wireless Keyboard"></label>
+          <label>Quantity<input id="supplierQuantity" type="number" min="1" required placeholder="50"></label>
+          <label>Unit price<input id="supplierUnitPrice" type="number" min="0" step="0.01" required placeholder="0.00"></label>
+          <label>Contact person<input id="supplierContact" required placeholder="e.g. Jane Doe"></label>
+          <label>Email<input id="supplierEmail" type="email" required placeholder="sales@example.com"></label>
+          <label class="full">Phone<input id="supplierPhone" required placeholder="e.g. +1 555 987 6543"></label>
+        </div>
+        <div class="modal-actions"><button type="button" class="secondary-button" id="cancelSupplierModal">Cancel</button><button type="submit" class="primary-button">Save supplier</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="supplyRequestModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="supplyRequestTitle">
+      <div class="modal-header"><div><p class="eyebrow">SUPPLY REQUEST</p><h2 id="supplyRequestTitle">Request to supply</h2></div><button class="icon-button" id="closeSupplyRequest" aria-label="Close">×</button></div>
+      <form id="supplyRequestForm">
+        <div class="form-grid">
+          <label class="full">Supplier name<input id="requestSupplierName" required placeholder="Your supplier name"></label>
+          <label>Supplier ID<input id="requestSupplierId" required placeholder="SUP-001"></label>
+          <label>Product<input id="requestProduct" required placeholder="Product name"></label>
+          <label class="full">Quantity<input id="requestQuantity" type="number" min="1" required placeholder="50"></label>
+          <label>Unit price<input id="requestUnitPrice" type="number" min="0" step="0.01" required placeholder="0.00"></label>
+        </div>
+        <div class="modal-actions"><button type="button" class="secondary-button" id="cancelSupplyRequest">Cancel</button><button type="submit" class="primary-button">Submit request</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="restockModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="restockTitle">
+      <div class="modal-header"><div><p class="eyebrow">LOW STOCK ALERT</p><h2 id="restockTitle">Request restock</h2></div><button class="icon-button" id="closeRestockModal" aria-label="Close">×</button></div>
+      <form id="restockForm">
+        <div class="form-grid">
+          <label class="full">Item<input id="restockItem" readonly></label>
+          <label class="full">Supplier<select id="restockSupplier" required><option value="">Select supplier</option></select></label>
+          <label class="full">Quantity to request<input id="restockQuantity" type="number" min="1" required placeholder="Enter quantity"></label>
+          <label class="full">Supplies provided<div id="supplierProductList" class="supplier-product-list">Select a supplier</div></label>
+        </div>
+        <div class="modal-actions"><button type="button" class="secondary-button" id="cancelRestockModal">Cancel</button><button type="submit" class="primary-button">Send restock request</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="issueModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="issueTitle">
+      <div class="modal-header"><div><p class="eyebrow">SUPPORT</p><h2 id="issueTitle">Message the administrator</h2></div><button class="icon-button" id="closeIssueModal" aria-label="Close">×</button></div>
+      <form id="issueForm">
+        <div class="form-grid">
+          <label class="full">Subject<input id="issueSubject" required placeholder="Briefly describe the issue"></label>
+          <label class="full">Message<textarea id="issueMessage" required placeholder="Write your message here..."></textarea></label>
+        </div>
+        <div class="modal-actions"><button type="button" class="secondary-button" id="cancelIssueModal">Cancel</button><button type="submit" class="primary-button">Send message</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"><span>✓</span><p id="toastText">Item saved</p></div>
+  <script src="script.js"></script>
+  <script src="roles.js"></script>
+</body>
+</html>
